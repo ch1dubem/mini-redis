@@ -2,17 +2,6 @@ import pytest
 from gevent import socket
 
 from protocol import Error, ProtocolHandler
-from server import Server
-
-
-@pytest.fixture
-def address():
-    server = Server(("127.0.0.1", 0))
-    server.start()
-    try:
-        yield server.address
-    finally:
-        server.stop()
 
 
 def test_pipelined_requests_on_one_connection(address):
